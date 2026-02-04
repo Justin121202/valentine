@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Will you be my Valentine?</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+html, body {
+  margin: 0;
+  height: 100%;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #ffe6f0, #fff5f8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* CARD */
+.card {
+  background: rgba(255,255,255,0.9);
+  padding: 36px 44px;
+  border-radius: 22px;
+  box-shadow: 0 25px 45px rgba(0,0,0,0.15);
+  text-align: center;
+  z-index: 2;
+}
+
+h1 {
+  font-family: 'Brush Script MT', cursive;
+  font-size: 44px;
+  color: #b03060;
+  margin-bottom: 22px;
+}
+
+button {
+  padding: 14px 30px;
+  font-size: 18px;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  margin: 0 12px;
+}
+
+#yesBtn {
+  background: linear-gradient(90deg, #ff5fa2, #ff87c2);
+  color: white;
+}
+
+#noBtn {
+  background: #ffe1ec;
+  color: #8b294b;
+  position: relative;
+}
+
+/* OVERLAY */
+#overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 105, 180, 0.92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s ease;
+  z-index: 5;
+}
+
+#overlay.show {
+  opacity: 1;
+  pointer-events: all;
+}
+
+#overlay img {
+  max-width: 75%;
+  max-height: 60%;
+  border-radius: 22px;
+  box-shadow: 0 25px 45px rgba(0,0,0,0.4);
+}
+
+#message {
+  margin-top: 24px;
+  color: white;
+  font-size: 36px;
+  font-weight: bold;
+  opacity: 0;
+  transition: opacity 2s ease;
+  text-shadow: 0 8px 20px rgba(0,0,0,0.35);
+}
+
+#message.show {
+  opacity: 1;
+}
+
+/* CONFETTI */
+.confetti {
+  position: fixed;
+  top: -20px;
+  font-size: 20px;
+  animation: fall linear forwards;
+  pointer-events: none;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>Will you be my Valentine? 💖</h1>
+  <button id="yesBtn">Yes</button>
+  <button id="noBtn">No</button>
+</div>
+
+<div id="overlay">
+  <img src="https://media.giphy.com/media/26FLdmIp6wJr91JAI/giphy.gif">
+  <div id="message">I love you, Ellena ❤️</div>
+</div>
+
+<audio id="music" loop>
+  <source src="https://cdn.pixabay.com/audio/2022/10/09/audio_0f2b4b4c4c.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const overlay = document.getElementById("overlay");
+const message = document.getElementById("message");
+const music = document.getElementById("music");
+
+// NO button dodge
+document.addEventListener("mousemove", e => {
+  const r = noBtn.getBoundingClientRect();
+  const dx = e.clientX - (r.left + r.width / 2);
+  const dy = e.clientY - (r.top + r.height / 2);
+  if (Math.hypot(dx, dy) < 120) {
+    noBtn.style.position = "fixed";
+    noBtn.style.left = Math.random() * (innerWidth - r.width) + "px";
+    noBtn.style.top = Math.random() * (innerHeight - r.height) + "px";
+  }
+});
+
+// YES click
+yesBtn.onclick = () => {
+  overlay.classList.add("show");
+  music.volume = 0.6;
+  music.play();
+  setTimeout(() => message.classList.add("show"), 2000);
+  startConfetti();
+};
+
+// CONFETTI
+function startConfetti() {
+  const emojis = ["💖","✨","💘","🌸","💞"];
+  setInterval(() => {
+    const c = document.createElement("div");
+    c.className = "confetti";
+    c.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    c.style.left = Math.random() * 100 + "vw";
+    c.style.animationDuration = (3 + Math.random() * 3) + "s";
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 6000);
+  }, 150);
+}
+</script>
+
+</body>
+</html>
